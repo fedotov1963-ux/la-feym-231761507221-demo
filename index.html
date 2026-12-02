@@ -30,17 +30,17 @@
   @font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/tenor-sans-400-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
   @font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/tenor-sans-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-  html, body { margin: 0; background: #2450c2; }
+  html, body { margin: 0; background: #2e1a5e; }
 
   /* ---- тема: шесть цветов, два шрифта ------------------------------------ */
   .v-page {
-    --v-canvas: #2450c2; --v-surface: #1c40a0;
-    --v-ink: #eef3ff; --v-ink-soft: #aec2f2;          /* 6,1:1 на бежевом */
+    --v-canvas: #2e1a5e; --v-surface: #251347;
+    --v-ink: #f2edff; --v-ink-soft: #b7a6e6;          /* 6,1:1 на бежевом */
     --v-accent: #ffc94d; --v-accent-ink: #2a1e04;
     --v-accent-deep: #ffdd85;                           /* акцент для мелкого текста */
     --v-font-display: "Tenor Sans", "Georgia", serif;
     --v-font-text: "Onest", "Segoe UI", system-ui, sans-serif;
-    --v-shadow-color: 40 70 170;
+    --v-shadow-color: 46 26 94;
     --v-e1: 0 1px 2px rgb(var(--v-shadow-color) / .08), 0 8px 22px rgb(var(--v-shadow-color) / .10);
     --v-e2: 0 2px 6px rgb(var(--v-shadow-color) / .10), 0 22px 54px rgb(var(--v-shadow-color) / .16);
     --v-radius: 16px;
@@ -62,7 +62,7 @@
   /* ---- шапка: марка, индекс, одна кнопка. Сплошная подложка с размытием --- */
   .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--v-4);
     padding: var(--v-3) var(--v-gutter);
-    background: rgb(28 54 140 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    background: rgb(37 19 71 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--v-hair); }
   .bar__mark { font-family: var(--v-font-display); font-size: var(--v-t-base); letter-spacing: .01em; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; white-space: nowrap; }
   .bar__mark i { width: .5em; height: .5em; border-radius: 50%; background: var(--v-accent); display: inline-block; flex: none; }
@@ -237,7 +237,7 @@
   /* ---- увеличение фото работы: нативный dialog --------------------------------------- */
   .zoom { border: 0; padding: 0; margin: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100svh; inset: 0; color: var(--v-ink); }
   .zoom[open] { display: grid; place-items: center; }
-  .zoom::backdrop { background: rgb(31 28 26 / .62); }
+  .zoom::backdrop { background: rgb(18 10 38 / .68); }
   .zoom img { max-width: min(92vw, 40rem); max-height: 88svh; width: auto; height: auto; border-radius: var(--v-radius); box-shadow: var(--v-e2); background: var(--v-surface); cursor: zoom-out; }
   .zoom__close { position: fixed; top: max(var(--v-4), env(safe-area-inset-top)); right: var(--v-gutter); width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--v-surface); color: var(--v-ink); box-shadow: var(--v-e1); font-size: 1.4rem; line-height: 1; display: grid; place-items: center; }
 
@@ -247,14 +247,20 @@
   .v-page #zapis .close { height: auto; min-height: 100svh; }
   @media (max-width: 480px) { .v-page .bar .index { display: none; } }
 
-  /* ---- первый экран: всё по центру, помещается в один экран, фото крупные - */
-  .v-page .gal__rail { display: grid; width: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v-5) var(--v-4); align-items: start; }
-  @media (max-width: 860px) { .v-page .gal__rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .v-page .gal__intro { grid-column: 1 / -1; width: auto; max-width: 46rem; margin-inline: auto; padding-top: 0; padding-right: 0; display: grid; justify-items: center; text-align: center; }
-  .v-page .gal__intro h1 { max-width: 26ch; }
-  .v-page .work { width: auto; min-width: 0; }
-  .v-page .work__card img { max-height: 40svh; object-fit: cover; }
-  .v-page .pointer { display: none; }
+  /* ---- первый экран (десктоп ≥861px): заголовок слева, подводка справа, фото с подписями влезают в экран.
+         На мобильных – исходная лента каркаса, без этих переопределений ---------------- */
+  @media (min-width: 861px) {
+    .v-page .pointer { display: none; }
+    .v-page .gal__rail { display: grid; width: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--v-5) var(--v-4); align-items: start; }
+    .v-page .gal__intro { grid-column: 1 / -1; width: auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); column-gap: clamp(2rem, 4vw, 4rem); row-gap: var(--v-3); align-items: start; text-align: left; padding-top: 0; padding-right: 0; }
+    .v-page .gal__intro .v-label { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+    .v-page .gal__intro h1 { grid-column: 1; grid-row: 2; max-width: 22ch; }
+    .v-page .gal__intro p { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-top: 0; max-width: 34ch; }
+    .v-page .gal__intro .gal__price { grid-column: 2; grid-row: 3; margin-top: 0; }
+    .v-page .gal__intro .v-btn { grid-column: 2; grid-row: 4; justify-self: start; margin-top: var(--v-3); }
+    .v-page .work { width: auto; min-width: 0; }
+    .v-page .work__card img { max-height: 38svh; object-fit: cover; }
+  }
 
   @media (max-width: 600px) {
     .v-page .bar__mark span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
@@ -407,7 +413,7 @@
     </section>
 
     <!-- 4 · МАСТЕР -->
-    <section class="v-section" data-v-act="flow" data-v-drift="#2450c2" id="master" aria-label="Мастер">
+    <section class="v-section" data-v-act="flow" data-v-drift="#2e1a5e" id="master" aria-label="Мастер">
       <div class="v-wrap master">
         <div class="master__copy">
           <span class="v-label">08 · Мастер</span>
@@ -468,7 +474,7 @@
           <div class="close__inner">
             <div data-v-cue="0.04">
               <h2 class="v-display nd nd--xl">Запись на ближайшие дни</h2>
-              <p>Запись онлайн прямо на сайте: выберите услугу, день и время — займёт минуту. Или напишите, позвоните – ответим в рабочие часы.</p>
+              <p>Запись онлайн прямо на сайте: выберите услугу, день и время – займёт минуту. Или напишите, позвоните – ответим в рабочие часы.</p>
               <div class="close__btns">
                 <a class="v-btn" href="zapis.html">Записаться</a>
                 <a class="v-btn v-btn--ghost" href="tel:+79855848503">Позвонить</a>

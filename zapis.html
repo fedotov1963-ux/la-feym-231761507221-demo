@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Онлайн-запись · студия маникюра «Ла Фэйм»</title>
-<meta name="description" content="Запишитесь онлайн в студию «Ла Фэйм» (Красногорск): выберите услугу, день и свободное окно — займёт минуту. Ильинский бульвар, 8, Красногорск.">
+<meta name="description" content="Запишитесь онлайн в студию «Ла Фэйм» (Красногорск): выберите услугу, день и свободное окно – займёт минуту. Ильинский бульвар, 8, Красногорск.">
 <meta name="robots" content="noindex">
 <link rel="preload" href="assets/fonts/tenor-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23ffc94d%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vibe.css">
 <style>
-  html, body { margin: 0; background: #2450c2; }
+  html, body { margin: 0; background: #2e1a5e; }
 
   /* ---- тема: шесть цветов, два шрифта ------------------------------------ */
   .v-page {
-    --v-canvas: #2450c2; --v-surface: #1c40a0;
-    --v-ink: #eef3ff; --v-ink-soft: #aec2f2;          /* 6,1:1 на бежевом */
+    --v-canvas: #2e1a5e; --v-surface: #251347;
+    --v-ink: #f2edff; --v-ink-soft: #b7a6e6;          /* 6,1:1 на бежевом */
     --v-accent: #ffc94d; --v-accent-ink: #2a1e04;
     --v-accent-deep: #ffdd85;                           /* акцент для мелкого текста */
     --v-font-display: "Tenor Sans", "Georgia", serif;
     --v-font-text: "Onest", "Segoe UI", system-ui, sans-serif;
-    --v-shadow-color: 40 70 170;
+    --v-shadow-color: 46 26 94;
     --v-e1: 0 1px 2px rgb(var(--v-shadow-color) / .08), 0 8px 22px rgb(var(--v-shadow-color) / .10);
     --v-e2: 0 2px 6px rgb(var(--v-shadow-color) / .10), 0 22px 54px rgb(var(--v-shadow-color) / .16);
     --v-radius: 16px;
@@ -42,7 +42,7 @@
   /* ---- шапка ------------------------------------------------------------ */
   .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
     padding: var(--v-3) var(--v-gutter); gap: var(--v-4);
-    background: rgb(28 54 140 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    background: rgb(37 19 71 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     box-shadow: 0 1px 0 var(--v-hair); }
   .bar__mark { font-family: var(--v-font-display); font-size: var(--v-t-lg); letter-spacing: .02em; text-decoration: none;
     display: inline-flex; align-items: center; gap: .55em; min-height: 44px; white-space: nowrap; }
@@ -172,7 +172,7 @@
     <div class="v-wrap">
       <div class="page__head">
         <h1 class="v-display nd nd--lg">Онлайн-запись</h1>
-        <p class="v-lede">Выберите услугу, день и свободное окно — займёт минуту. Приходите к своему времени, очереди нет.</p>
+        <p class="v-lede">Выберите услугу, день и свободное окно – займёт минуту. Приходите к своему времени, очереди нет.</p>
       </div>
 
       <div class="page__grid">
@@ -194,14 +194,14 @@
                 <span class="v-label"><b>Услуга</b></span>
                 <select name="service" required>
                   <option value="" selected disabled>Выберите услугу</option>
-                  <option>Маникюр классический — 1 500 ₽</option>
-                  <option>Маникюр «всё включено» — 2 800 ₽</option>
-                  <option>Педикюр с покрытием гель-лак — 3 000 ₽</option>
-                  <option>Мужской маникюр — 1 500 ₽</option>
-                  <option>Детский маникюр — 1 500 ₽</option>
-                  <option>Стрижка — от 1 500 ₽</option>
-                  <option>Массаж тела или лица — 2 800 ₽</option>
-                  <option>Уходы для лица — 1 000 ₽</option>
+                  <option>Маникюр классический – 1 500 ₽</option>
+                  <option>Маникюр «всё включено» – 2 800 ₽</option>
+                  <option>Педикюр с покрытием гель-лак – 3 000 ₽</option>
+                  <option>Мужской маникюр – 1 500 ₽</option>
+                  <option>Детский маникюр – 1 500 ₽</option>
+                  <option>Стрижка – от 1 500 ₽</option>
+                  <option>Массаж тела или лица – 2 800 ₽</option>
+                  <option>Уходы для лица – 1 000 ₽</option>
                   <option>Другое</option>
                 </select>
               </label>
@@ -225,12 +225,12 @@
             <div class="field">
               <span class="v-label"><b>Время</b> · занятые окна вычеркнуты</span>
               <div class="slots" id="slots" role="group" aria-label="Свободное время"></div>
-              <p class="slots-note" id="slotsnote">Сначала выберите день — покажем свободные окна.</p>
+              <p class="slots-note" id="slotsnote">Сначала выберите день – покажем свободные окна.</p>
             </div>
 
             <label class="field">
               <span class="v-label">Комментарий</span>
-              <textarea name="comment" placeholder="Например: короткая миндальная форма, цвет — нюд; снимать чужое покрытие"></textarea>
+              <textarea name="comment" placeholder="Например: короткая миндальная форма, цвет – нюд; снимать чужое покрытие"></textarea>
             </label>
 
             <div class="form__foot">
@@ -242,7 +242,7 @@
           <div class="done" id="done" role="status">
             <h2 class="v-display nd">Вы записаны</h2>
             <p id="donesummary"></p>
-            <p>Администратор подтвердит запись звонком. Если планы изменятся — перенесите окно тем же способом, телефон останется свободен.</p>
+            <p>Администратор подтвердит запись звонком. Если планы изменятся – перенесите окно тем же способом, телефон останется свободен.</p>
             <p class="done__demo">Это демо-страница: заявка никуда не отправляется. На боевом сайте она попадала бы студии в мессенджер и в журнал записи.</p>
             <button class="v-btn v-btn--ghost" type="button" id="again">Записаться ещё раз</button>
           </div>
@@ -261,9 +261,9 @@
           <div>
             <span class="v-label">Как это работает</span>
             <ul class="how" style="margin-top: var(--v-3);">
-              <li><span class="n">1</span><p><b>Выбираете окно на сайте</b> — вместо звонка и «приходите между записями».</p></li>
+              <li><span class="n">1</span><p><b>Выбираете окно на сайте</b> – вместо звонка и «приходите между записями».</p></li>
               <li><span class="n">2</span><p><b>Студия видит запись в журнале</b> и готовит место и палитру к вашему приходу.</p></li>
-              <li><span class="n">3</span><p><b>Приходите к своему времени</b> — мастер принимает без очереди, по записи.</p></li>
+              <li><span class="n">3</span><p><b>Приходите к своему времени</b> – мастер принимает без очереди, по записи.</p></li>
             </ul>
           </div>
 
@@ -334,7 +334,7 @@
     chosen.time = null;
     document.getElementById('chosentime').textContent = 'выбранное время';
     if (!dateInput.value) {
-      slotsNote.textContent = 'Сначала выберите день — покажем свободные окна.';
+      slotsNote.textContent = 'Сначала выберите день – покажем свободные окна.';
       var st0 = document.getElementById('sumtime');
       st0.textContent = 'не выбрано'; st0.classList.add('is-empty');
       return;
